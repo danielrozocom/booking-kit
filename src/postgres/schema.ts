@@ -2,8 +2,7 @@
  * Esquema SQL del agendamiento. Las sentencias son idempotentes, así que se
  * pueden ejecutar en cada arranque para crear o actualizar las tablas.
  *
- * Compatible con la base que ya usa danielrozo.com: no renombra ni elimina
- * datos existentes.
+ * Compatible con bases existentes: no renombra ni elimina datos.
  */
 export const BOOKING_SCHEMA_STATEMENTS: readonly string[] = [
   `create table if not exists bookings (
@@ -18,7 +17,7 @@ export const BOOKING_SCHEMA_STATEMENTS: readonly string[] = [
     start_at timestamptz not null,
     end_at timestamptz not null,
     duration integer not null default 30,
-    timezone text not null default 'America/Bogota',
+    timezone text not null default 'UTC',
     status text not null default 'confirmed',
     meet_url text,
     manage_token uuid not null,

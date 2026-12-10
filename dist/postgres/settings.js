@@ -1,6 +1,6 @@
 /**
  * Lectura de la configuración de la agenda desde una tabla clave-valor
- * (`app_settings`). Compatible con la base que ya usa danielrozo.com.
+ * (`app_settings`), un patrón común en muchos proyectos.
  */
 import { normalizeAvailability } from "../core/availability.js";
 export class AppSettingsProvider {
