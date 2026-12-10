@@ -1,0 +1,71 @@
+{
+  "name": "@danielrozo/booking-kit",
+  "version": "0.1.0",
+  "description": "Motor de agendamiento reutilizable: disponibilidad, reservas, correos y reuniones de Google Meet, con adaptadores independientes del framework.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Daniel Rozo",
+  "homepage": "https://github.com/danielrozocom/booking-kit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielrozocom/booking-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/danielrozocom/booking-kit/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./postgres": {
+      "types": "./dist/postgres/index.d.ts",
+      "import": "./dist/postgres/index.js",
+      "default": "./dist/postgres/index.js"
+    },
+    "./google": {
+      "types": "./dist/google/index.d.ts",
+      "import": "./dist/google/index.js",
+      "default": "./dist/google/index.js"
+    },
+    "./http": {
+      "types": "./dist/http/index.d.ts",
+      "import": "./dist/http/index.js",
+      "default": "./dist/http/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "booking",
+    "scheduling",
+    "availability",
+    "appointments",
+    "calendar",
+    "google-meet",
+    "postgres",
+    "agendamiento",
+    "reservas",
+    "citas"
+  ]
+}
