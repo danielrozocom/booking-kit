@@ -11,9 +11,9 @@ export function emailShell(options) {
         .join("");
     const actions = [options.cta, options.secondaryCta].filter(Boolean);
     const buttons = actions
-        .map((action, index) => index === 0
-        ? `<a href="${escapeHtml(action.href)}" style="display:inline-block;background:${escapeHtml(accent)};color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 20px;border-radius:10px;margin-right:8px">${escapeHtml(action.label)}</a>`
-        : `<a href="${escapeHtml(action.href)}" style="display:inline-block;background:#fff;color:#18181b;border:1px solid #e4e4e7;text-decoration:none;font-size:14px;font-weight:600;padding:11px 20px;border-radius:10px">${escapeHtml(action.label)}</a>`)
+        .map((action, index) => `<div style="margin:0 0 10px">${index === 0
+        ? `<a href="${escapeHtml(action.href)}" style="display:inline-block;background:${escapeHtml(accent)};color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 20px;border-radius:10px">${escapeHtml(action.label)}</a>`
+        : `<a href="${escapeHtml(action.href)}" style="display:inline-block;background:#fff;color:#18181b;border:1px solid #e4e4e7;text-decoration:none;font-size:14px;font-weight:600;padding:11px 20px;border-radius:10px">${escapeHtml(action.label)}</a>`}</div>`)
         .join("");
     const logo = options.branding.logoUrl
         ? `<div style="margin:0 0 14px"><img src="${escapeHtml(options.branding.logoUrl)}" width="44" height="44" alt="${escapeHtml(options.branding.name)}" style="display:block;border-radius:50%;border:1px solid #e4e4e7" /></div>`
