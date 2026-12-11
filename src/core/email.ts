@@ -32,7 +32,7 @@ export const escapeHtml = (value: string): string =>
 
 /** Arma el HTML del correo con estilos en línea compatibles con los clientes de correo. */
 export function emailShell(options: EmailShellOptions): string {
-  const accent = options.branding.accentColor ?? "#297efd";
+  const accent = options.branding.accentColor ?? "#18181b";
   const rows = (options.rows ?? [])
     .map(
       (row) =>

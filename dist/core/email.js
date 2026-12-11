@@ -5,7 +5,7 @@
 export const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
 /** Arma el HTML del correo con estilos en línea compatibles con los clientes de correo. */
 export function emailShell(options) {
-    const accent = options.branding.accentColor ?? "#297efd";
+    const accent = options.branding.accentColor ?? "#18181b";
     const rows = (options.rows ?? [])
         .map((row) => `<tr><td style="padding:6px 0;font-size:13px;color:#71717a;width:38%">${escapeHtml(row.label)}</td><td style="padding:6px 0;font-size:13px;color:#18181b;font-weight:500">${escapeHtml(row.value)}</td></tr>`)
         .join("");
