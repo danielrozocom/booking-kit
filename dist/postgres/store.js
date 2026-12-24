@@ -46,11 +46,16 @@ export class PostgresBookingStore {
     }
     async insertBooking(booking) {
         await this.sql.query(`insert into bookings
-        (id, name, email, phone, notes, guests, start_at, end_at, duration, timezone,
+        (id, name, first_name, second_name, first_surname, second_surname,
+         email, phone, notes, guests, start_at, end_at, duration, timezone,
          status, meet_url, manage_token, verify_token, email_verified)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`, [
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)`, [
             booking.id,
             booking.name,
+            booking.firstName ?? null,
+            booking.secondName ?? null,
+            booking.firstSurname ?? null,
+            booking.secondSurname ?? null,
             booking.email,
             booking.phone,
             booking.notes,

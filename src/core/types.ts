@@ -60,6 +60,10 @@ export type Booking = {
 export type NewBooking = {
   id: string;
   name: string;
+  firstName?: string | null;
+  secondName?: string | null;
+  firstSurname?: string | null;
+  secondSurname?: string | null;
   email: string;
   phone: string | null;
   guests: string[];

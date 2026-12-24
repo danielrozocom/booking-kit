@@ -38,6 +38,10 @@ export type AvailabilityResult = {
 export type CreateBookingInput = {
     start?: unknown;
     name?: unknown;
+    firstName?: unknown;
+    secondName?: unknown;
+    firstSurname?: unknown;
+    secondSurname?: unknown;
     email?: unknown;
     phone?: unknown;
     notes?: unknown;

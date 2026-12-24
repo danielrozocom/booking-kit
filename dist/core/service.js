@@ -121,7 +121,17 @@ export class BookingService {
     async create(input) {
         const now = this.clock();
         const settings = await this.getSettings();
-        const name = String(input.name ?? "").trim();
+        const hasNameParts = input.firstName !== undefined ||
+            input.secondName !== undefined ||
+            input.firstSurname !== undefined ||
+            input.secondSurname !== undefined;
+        const firstName = hasNameParts ? String(input.firstName ?? "").trim() : "";
+        const secondName = hasNameParts ? String(input.secondName ?? "").trim() : "";
+        const firstSurname = hasNameParts ? String(input.firstSurname ?? "").trim() : "";
+        const secondSurname = hasNameParts ? String(input.secondSurname ?? "").trim() : "";
+        const name = hasNameParts
+            ? [firstName, secondName, firstSurname, secondSurname].filter(Boolean).join(" ")
+            : String(input.name ?? "").trim();
         const email = String(input.email ?? "").trim().toLowerCase();
         const phone = String(input.phone ?? "").trim();
         const notes = String(input.notes ?? "").trim();
@@ -131,6 +141,9 @@ export class BookingService {
             .filter((value) => EMAIL_PATTERN.test(value) && value !== email)
             .slice(0, 10);
         const start = input.start instanceof Date ? input.start : new Date(String(input.start ?? ""));
+        if (hasNameParts && (!firstName || !firstSurname)) {
+            throw new BookingError("invalid_request", "Escribe el primer nombre y el primer apellido.");
+        }
         if (!name || name.length < 2)
             throw new BookingError("invalid_request", "Escribe tu nombre.");
         if (!EMAIL_PATTERN.test(email)) {
@@ -189,6 +202,10 @@ export class BookingService {
             await this.store.insertBooking({
                 id,
                 name,
+                firstName: hasNameParts ? firstName || null : undefined,
+                secondName: hasNameParts ? secondName || null : undefined,
+                firstSurname: hasNameParts ? firstSurname || null : undefined,
+                secondSurname: hasNameParts ? secondSurname || null : undefined,
                 email,
                 phone: booking.phone,
                 guests,
